@@ -1,0 +1,9 @@
+# Exact versions of the reported run (Python 3.13.18, Linux, one CPU thread). See outputs/environment.json.
+# On Colab: !pip install -r requirements.txt, then Runtime > Restart session, then Run all.
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+xgboost==3.4.1
+scipy==1.18.0
+matplotlib==3.11.1
+threadpoolctl

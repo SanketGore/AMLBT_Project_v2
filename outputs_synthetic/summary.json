@@ -1,0 +1,255 @@
+{
+  "data_source": "synthetic",
+  "results_dates": "board-signed dates where available, else SEBI deadlines",
+  "vintage_check": [
+    {
+      "accounts_compared": 1320,
+      "within_1pct": 0.8576,
+      "within_5pct": 0.9833,
+      "median_abs_gap_pct": 0.0
+    }
+  ],
+  "market_cap": "last trading day of June",
+  "sample": {
+    "company_years": 540,
+    "companies": 60,
+    "same_rows_test": 420
+  },
+  "walk_forward_same_rows": {
+    "Ridge": {
+      "oos_r2": 0.8201,
+      "rmse": 0.3646,
+      "typical_error_x": 1.44
+    },
+    "RandomForest": {
+      "oos_r2": 0.6841,
+      "rmse": 0.4832,
+      "typical_error_x": 1.6213
+    },
+    "XGBoost": {
+      "oos_r2": 0.7209,
+      "rmse": 0.4542,
+      "typical_error_x": 1.5749
+    },
+    "MLP": {
+      "oos_r2": 0.8317,
+      "rmse": 0.3526,
+      "typical_error_x": 1.4228
+    },
+    "Naive (last year)": {
+      "oos_r2": 0.5311,
+      "rmse": 0.5887,
+      "typical_error_x": 1.8017
+    }
+  },
+  "seed_summary": {
+    "RandomForest": {
+      "oos_r2_mean": 0.68,
+      "oos_r2_std": 0.0018,
+      "oos_r2_min": 0.6784,
+      "oos_r2_max": 0.6819
+    },
+    "XGBoost": {
+      "oos_r2_mean": 0.7202,
+      "oos_r2_std": 0.0012,
+      "oos_r2_min": 0.7189,
+      "oos_r2_max": 0.7211
+    },
+    "MLP": {
+      "oos_r2_mean": 0.8288,
+      "oos_r2_std": 0.0017,
+      "oos_r2_min": 0.8271,
+      "oos_r2_max": 0.8305
+    },
+    "Ridge": {
+      "oos_r2_mean": 0.8201,
+      "oos_r2_std": 0.0,
+      "oos_r2_min": 0.8201,
+      "oos_r2_max": 0.8201
+    },
+    "Naive (last year)": {
+      "oos_r2_mean": 0.5311,
+      "oos_r2_std": 0.0,
+      "oos_r2_min": 0.5311,
+      "oos_r2_max": 0.5311
+    },
+    "MLP seed-ensemble": {
+      "oos_r2_mean": 0.8332,
+      "oos_r2_std": NaN,
+      "oos_r2_min": NaN,
+      "oos_r2_max": NaN
+    }
+  },
+  "bootstrap": [
+    {
+      "comparison": "MLP minus XGBoost",
+      "r2_difference": 0.1108,
+      "ci_low": 0.0291,
+      "ci_high": 0.2,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "MLP minus RandomForest",
+      "r2_difference": 0.1477,
+      "ci_low": 0.0749,
+      "ci_high": 0.233,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "MLP minus Ridge",
+      "r2_difference": 0.0116,
+      "ci_low": -0.0193,
+      "ci_high": 0.042,
+      "share_first_better": 0.81
+    },
+    {
+      "comparison": "XGBoost minus Ridge",
+      "r2_difference": -0.0992,
+      "ci_low": -0.1845,
+      "ci_high": -0.0222,
+      "share_first_better": 0.0067
+    },
+    {
+      "comparison": "MLP minus Naive (last year)",
+      "r2_difference": 0.3007,
+      "ci_low": 0.2061,
+      "ci_high": 0.4454,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "XGBoost minus Naive (last year)",
+      "r2_difference": 0.1898,
+      "ci_low": 0.0607,
+      "ci_high": 0.3241,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "Ridge minus Naive (last year)",
+      "r2_difference": 0.2891,
+      "ci_low": 0.1879,
+      "ci_high": 0.4262,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "MLP seed-ensemble minus XGBoost",
+      "r2_difference": 0.1123,
+      "ci_low": 0.0319,
+      "ci_high": 0.2008,
+      "share_first_better": 1.0
+    },
+    {
+      "comparison": "MLP seed-ensemble minus Naive (last year)",
+      "r2_difference": 0.3021,
+      "ci_low": 0.2005,
+      "ci_high": 0.4427,
+      "share_first_better": 1.0
+    }
+  ],
+  "encompassing": [
+    {
+      "model": "Ridge",
+      "coef_naive": 0.2785,
+      "coef_model": 0.7617,
+      "se_model": 0.0251,
+      "t_model": 30.3781,
+      "oos_r2_naive_2020_25": 0.5296,
+      "oos_r2_combination_2020_25": 0.8536,
+      "n_combination": 360
+    },
+    {
+      "model": "RandomForest",
+      "coef_naive": 0.376,
+      "coef_model": 0.8458,
+      "se_model": 0.0511,
+      "t_model": 16.5422,
+      "oos_r2_naive_2020_25": 0.5296,
+      "oos_r2_combination_2020_25": 0.7836,
+      "n_combination": 360
+    },
+    {
+      "model": "XGBoost",
+      "coef_naive": 0.3678,
+      "coef_model": 0.7831,
+      "se_model": 0.0386,
+      "t_model": 20.3044,
+      "oos_r2_naive_2020_25": 0.5296,
+      "oos_r2_combination_2020_25": 0.811,
+      "n_combination": 360
+    },
+    {
+      "model": "MLP",
+      "coef_naive": 0.233,
+      "coef_model": 0.7821,
+      "se_model": 0.0237,
+      "t_model": 32.938,
+      "oos_r2_naive_2020_25": 0.5296,
+      "oos_r2_combination_2020_25": 0.8456,
+      "n_combination": 360
+    }
+  ],
+  "unseen_companies_nested": {
+    "Ridge": {
+      "r2_unseen_companies": 0.7553,
+      "rmse": 0.4282,
+      "typical_error_x": 1.5345,
+      "n": 420
+    },
+    "RandomForest": {
+      "r2_unseen_companies": 0.3857,
+      "rmse": 0.6785,
+      "typical_error_x": 1.9708,
+      "n": 420
+    },
+    "XGBoost": {
+      "r2_unseen_companies": 0.4877,
+      "rmse": 0.6196,
+      "typical_error_x": 1.8581,
+      "n": 420
+    },
+    "MLP": {
+      "r2_unseen_companies": 0.6747,
+      "rmse": 0.4937,
+      "typical_error_x": 1.6383,
+      "n": 420
+    }
+  },
+  "backtest": {
+    "MLP": {
+      "ic": 0.3627,
+      "ic_sector_neutral": 0.3699,
+      "cheapest_q": 0.729,
+      "dearest_q": -0.0883,
+      "cheap_minus_dear": 0.8174,
+      "equal_weight_all": 0.3059,
+      "nifty50": 0.1623,
+      "ic_t_stat": 9.1954,
+      "ic_sector_neutral_t_stat": 8.256,
+      "years_ic_positive": 7
+    },
+    "Ridge": {
+      "ic": 0.361,
+      "ic_sector_neutral": 0.3443,
+      "cheapest_q": 0.693,
+      "dearest_q": -0.0465,
+      "cheap_minus_dear": 0.7396,
+      "equal_weight_all": 0.3059,
+      "nifty50": 0.1623,
+      "ic_t_stat": 9.8008,
+      "ic_sector_neutral_t_stat": 7.0855,
+      "years_ic_positive": 7
+    },
+    "XGBoost": {
+      "ic": 0.3774,
+      "ic_sector_neutral": 0.3745,
+      "cheapest_q": 0.7902,
+      "dearest_q": -0.0545,
+      "cheap_minus_dear": 0.8447,
+      "equal_weight_all": 0.3059,
+      "nifty50": 0.1623,
+      "ic_t_stat": 15.2542,
+      "ic_sector_neutral_t_stat": 12.987,
+      "years_ic_positive": 7
+    }
+  },
+  "fingerprint": "1b6aa22374c7c28be6064b560bbe6fefc81d18b8d367d738ea803e3f432f559b"
+}

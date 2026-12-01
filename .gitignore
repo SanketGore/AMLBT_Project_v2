@@ -1,0 +1,11 @@
+# Licensed CMIE Prowess data must not be committed
+data/prowess_raw/*.txt
+# company-level tables built from licensed data
+outputs/tables/modelling_table.csv
+outputs/tables/walkforward_predictions.csv
+.ipynb_checkpoints/
+__pycache__/
+*.aux
+*.log
+*.out
+*.synctex.gz

@@ -1,0 +1,11 @@
+file,sha256,bytes,description
+prowess_C_2010_2018.txt,24daa205e60e70b8b5a8a02cf9712faf8d2032975db1e106f18fec5c17868219,86709,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_C_2019_2026.txt,9007a4c831060381e7c44b29dfc0bf726ea6081b5763d8ed605230605e71c34c,89335,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_S_2010_2018.txt,1ef168d3aeaac287d34c5a9232f8007ef7e3e73b9f1065a001e76421918be11e,85980,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_S_2019_2026.txt,8c5bc2b46eb7a277bca4bed937b337f9c6bac5be29e41d0d3316074f36eef169,88620,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_identity.txt,214c717ca21bccb73618e92ddd2a2e7613fbba1ffc2e395299aa2e13a0ca5f65,6572,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_interim_annual_C.txt,2595438b5e391817c6f0909619516a8c60694ec2013206cd4ff6a7b41d114ad9,37407,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_interim_annual_S.txt,49c3a3f233e1ce7a46b6c131a5b858400437d9e4600be322da4aec7f472428c2,37223,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_px_adjclose_monthly.txt,ae7c802b896918bac9829626df9ae588e2199190d58b72e33bd73f2d72dba736,114365,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_px_mcap_monthly.txt,8fe6b3fb8f2aaede04bcec43578ca8d404b1e5ce8090a4df87be8dfe19bdd180,131301,SYNTHETIC data in the Prowess layout (invented numbers)
+prowess_px_nifty_monthly.txt,344d492f649a52eb26de2f59fb4a8271f4af7e1d08a00f9a6f48ac383f76ec78,121861,SYNTHETIC data in the Prowess layout (invented numbers)

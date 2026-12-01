@@ -1,0 +1,5 @@
+hyperparameter,range_of_median_cv_rmse
+L2 penalty band,0.19970719260693326
+architecture,0.06651459020802442
+activation,0.017019616427266404
+optimiser,0.03746921908867934

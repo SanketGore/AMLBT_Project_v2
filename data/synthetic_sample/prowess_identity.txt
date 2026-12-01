@@ -1,0 +1,62 @@
+Output source file name: SYNTHETIC
+Company Code|Company Name|Industry group|NIC name|ISIN code|NSE Basic Industry classification|NSE symbol|NSE Listing date of equity shares
+900000|Synthetic Company 00 Ltd.|Telecom - Cellular & Fixed line services||INE900000X0|Telecom - Cellular & Fixed line services|SYN00|01-01-2005
+900001|Synthetic Company 01 Ltd.|Passenger Cars & Utility Vehicles||INE900001X0|Passenger Cars & Utility Vehicles|SYN01|01-01-2005
+900002|Synthetic Company 02 Ltd.|Computers - Software & IT Services||INE900002X0|Computers - Software & IT Services|SYN02|01-01-2005
+900003|Synthetic Company 03 Ltd.|Power Generation||INE900003X0|Power Generation|SYN03|01-01-2005
+900004|Synthetic Company 04 Ltd.|Cement & Cement Products||INE900004X0|Cement & Cement Products|SYN04|01-01-2005
+900005|Synthetic Company 05 Ltd.|Iron & Steel||INE900005X0|Iron & Steel|SYN05|01-01-2005
+900006|Synthetic Company 06 Ltd.|Computers - Software & IT Services||INE900006X0|Computers - Software & IT Services|SYN06|01-01-2005
+900007|Synthetic Company 07 Ltd.|Cement & Cement Products||INE900007X0|Cement & Cement Products|SYN07|01-01-2005
+900008|Synthetic Company 08 Ltd.|Power Generation||INE900008X0|Power Generation|SYN08|01-01-2005
+900009|Synthetic Company 09 Ltd.|Cement & Cement Products||INE900009X0|Cement & Cement Products|SYN09|01-01-2005
+900010|Synthetic Company 10 Ltd.|Paints||INE900010X0|Paints|SYN10|01-01-2005
+900011|Synthetic Company 11 Ltd.|Paints||INE900011X0|Paints|SYN11|01-01-2005
+900012|Synthetic Company 12 Ltd.|Diversified FMCG||INE900012X0|Diversified FMCG|SYN12|01-01-2005
+900013|Synthetic Company 13 Ltd.|Telecom - Cellular & Fixed line services||INE900013X0|Telecom - Cellular & Fixed line services|SYN13|01-01-2005
+900014|Synthetic Company 14 Ltd.|Diversified FMCG||INE900014X0|Diversified FMCG|SYN14|01-01-2005
+900015|Synthetic Company 15 Ltd.|Passenger Cars & Utility Vehicles||INE900015X0|Passenger Cars & Utility Vehicles|SYN15|01-01-2005
+900016|Synthetic Company 16 Ltd.|Telecom - Cellular & Fixed line services||INE900016X0|Telecom - Cellular & Fixed line services|SYN16|01-01-2005
+900017|Synthetic Company 17 Ltd.|Power Generation||INE900017X0|Power Generation|SYN17|01-01-2005
+900018|Synthetic Company 18 Ltd.|Pharmaceuticals||INE900018X0|Pharmaceuticals|SYN18|01-01-2005
+900019|Synthetic Company 19 Ltd.|Heavy Electrical Equipment||INE900019X0|Heavy Electrical Equipment|SYN19|01-01-2005
+900020|Synthetic Company 20 Ltd.|Pharmaceuticals||INE900020X0|Pharmaceuticals|SYN20|01-01-2005
+900021|Synthetic Company 21 Ltd.|Residential, Commercial Projects||INE900021X0|Residential, Commercial Projects|SYN21|01-01-2005
+900022|Synthetic Company 22 Ltd.|Diversified FMCG||INE900022X0|Diversified FMCG|SYN22|01-01-2005
+900023|Synthetic Company 23 Ltd.|Residential, Commercial Projects||INE900023X0|Residential, Commercial Projects|SYN23|01-01-2005
+900024|Synthetic Company 24 Ltd.|Heavy Electrical Equipment||INE900024X0|Heavy Electrical Equipment|SYN24|01-01-2005
+900025|Synthetic Company 25 Ltd.|Power Generation||INE900025X0|Power Generation|SYN25|01-01-2005
+900026|Synthetic Company 26 Ltd.|Power Generation||INE900026X0|Power Generation|SYN26|01-01-2005
+900027|Synthetic Company 27 Ltd.|Paints||INE900027X0|Paints|SYN27|01-01-2005
+900028|Synthetic Company 28 Ltd.|Pharmaceuticals||INE900028X0|Pharmaceuticals|SYN28|01-01-2005
+900029|Synthetic Company 29 Ltd.|Refineries & Marketing||INE900029X0|Refineries & Marketing|SYN29|01-01-2005
+900030|Synthetic Company 30 Ltd.|Power Generation||INE900030X0|Power Generation|SYN30|01-01-2005
+900031|Synthetic Company 31 Ltd.|Paints||INE900031X0|Paints|SYN31|01-01-2005
+900032|Synthetic Company 32 Ltd.|Power Generation||INE900032X0|Power Generation|SYN32|01-01-2005
+900033|Synthetic Company 33 Ltd.|Iron & Steel||INE900033X0|Iron & Steel|SYN33|01-01-2005
+900034|Synthetic Company 34 Ltd.|Iron & Steel||INE900034X0|Iron & Steel|SYN34|01-01-2005
+900035|Synthetic Company 35 Ltd.|Cement & Cement Products||INE900035X0|Cement & Cement Products|SYN35|01-01-2005
+900036|Synthetic Company 36 Ltd.|Pharmaceuticals||INE900036X0|Pharmaceuticals|SYN36|01-01-2005
+900037|Synthetic Company 37 Ltd.|Heavy Electrical Equipment||INE900037X0|Heavy Electrical Equipment|SYN37|01-01-2005
+900038|Synthetic Company 38 Ltd.|Pharmaceuticals||INE900038X0|Pharmaceuticals|SYN38|01-01-2005
+900039|Synthetic Company 39 Ltd.|Passenger Cars & Utility Vehicles||INE900039X0|Passenger Cars & Utility Vehicles|SYN39|01-01-2005
+900040|Synthetic Company 40 Ltd.|Telecom - Cellular & Fixed line services||INE900040X0|Telecom - Cellular & Fixed line services|SYN40|01-01-2005
+900041|Synthetic Company 41 Ltd.|Refineries & Marketing||INE900041X0|Refineries & Marketing|SYN41|01-01-2005
+900042|Synthetic Company 42 Ltd.|Pharmaceuticals||INE900042X0|Pharmaceuticals|SYN42|01-01-2005
+900043|Synthetic Company 43 Ltd.|Iron & Steel||INE900043X0|Iron & Steel|SYN43|01-01-2005
+900044|Synthetic Company 44 Ltd.|Heavy Electrical Equipment||INE900044X0|Heavy Electrical Equipment|SYN44|01-01-2005
+900045|Synthetic Company 45 Ltd.|Power Generation||INE900045X0|Power Generation|SYN45|01-01-2005
+900046|Synthetic Company 46 Ltd.|Paints||INE900046X0|Paints|SYN46|01-01-2005
+900047|Synthetic Company 47 Ltd.|Computers - Software & IT Services||INE900047X0|Computers - Software & IT Services|SYN47|01-01-2005
+900048|Synthetic Company 48 Ltd.|Iron & Steel||INE900048X0|Iron & Steel|SYN48|01-01-2005
+900049|Synthetic Company 49 Ltd.|Iron & Steel||INE900049X0|Iron & Steel|SYN49|01-01-2005
+900050|Synthetic Company 50 Ltd.|Residential, Commercial Projects||INE900050X0|Residential, Commercial Projects|SYN50|01-01-2005
+900051|Synthetic Company 51 Ltd.|Cement & Cement Products||INE900051X0|Cement & Cement Products|SYN51|01-01-2005
+900052|Synthetic Company 52 Ltd.|Pharmaceuticals||INE900052X0|Pharmaceuticals|SYN52|01-01-2005
+900053|Synthetic Company 53 Ltd.|Passenger Cars & Utility Vehicles||INE900053X0|Passenger Cars & Utility Vehicles|SYN53|01-01-2005
+900054|Synthetic Company 54 Ltd.|Iron & Steel||INE900054X0|Iron & Steel|SYN54|01-01-2005
+900055|Synthetic Company 55 Ltd.|Power Generation||INE900055X0|Power Generation|SYN55|01-01-2005
+900056|Synthetic Company 56 Ltd.|Heavy Electrical Equipment||INE900056X0|Heavy Electrical Equipment|SYN56|01-01-2005
+900057|Synthetic Company 57 Ltd.|Iron & Steel||INE900057X0|Iron & Steel|SYN57|01-01-2005
+900058|Synthetic Company 58 Ltd.|Power Generation||INE900058X0|Power Generation|SYN58|01-01-2005
+900059|Synthetic Company 59 Ltd.|Heavy Electrical Equipment||INE900059X0|Heavy Electrical Equipment|SYN59|01-01-2005

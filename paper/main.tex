@@ -1,0 +1,271 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{What Does the Market Pay For? Market-Implied Price-to-Book Ratios for Indian Large Caps with a Tuned Neural Network}
+
+\author{
+\IEEEauthorblockN{Sanket Gore, Milind Gauns, Shakthi Keshavan}
+\IEEEauthorblockA{Goa Institute of Management\\
+Big Data Analytics\\
+Student IDs: \{B2026147, B2026134, B2026149\}\\
+Email: \{sanket.gore2026b, milind.gauns2026b, shakthi.k2026b\}@gim.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Between 2017 and 2025 the median consumer-discretionary company among Indian large caps traded at about 13 times book value and the median metals company at 1.5 times. We ask how much of this spread a company's published accounts explain, whether a tuned neural network explains more than simpler models, and whether the unexplained part predicts returns. Using CMIE Prowess data for 141 non-financial NIFTY~200 companies (1,100 company-years), we predict log price-to-book on each 30~June from accounts that had been published by that date, using each company's actual results-announcement date. Ridge regression, Random Forest, XGBoost and a multilayer perceptron (MLP) receive the same tuning budget and are tested walk-forward over 2019--2025 on the same 858 company-years as a naive benchmark, last year's P/B. The naive benchmark explains 81.3\% of the out-of-sample variation; the MLP explains 72.0\% (70.6\% averaged over ten seeds, 72.3\% for the ten-seed ensemble), XGBoost 69.3\% and Ridge 58.9\%. A two-way bootstrap places the MLP and XGBoost level with each other and both ahead of Ridge. Although no model beats persistence alone, every model adds information to it: combining last year's P/B with a model's prediction raises out-of-sample R\textsuperscript{2} for 2020--2025 from 80.0\% to as much as 85.2\%. For companies the models have never seen, with tuning nested inside the company folds, accuracy falls to 42--51\%, with XGBoost best. The gap between actual and implied P/B did not predict 12-month returns (mean rank correlation $-0.03$ for the MLP). Every result is reproducible from the code and a public synthetic sample.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Relative valuation, price-to-book, neural networks, hyperparameter tuning, point-in-time data, walk-forward validation, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Valuation by multiples is the most common method in equity practice. Its weak point is the multiple itself: analysts choose a few comparable companies and apply judgement, although the reasons one company trades at a premium to another are rarely quantified. A model estimated across companies and years gives a \emph{market-implied} multiple: the P/B that the market paid, on average, for a given set of fundamentals. It is not an estimate of intrinsic value, but it gives a disciplined starting point for comparing listed companies and for pricing a business against listed peers.
+
+The study has three aims. The first is empirical: to measure how much of the cross-section of P/B ratios accounts explain, and whether the residual predicts returns. The second is methodological: to examine a neural network's sensitivity to tuning, seeds and inputs, against tree ensembles and a linear model given the same search budget. The third is reproducibility: every number in this paper comes from one deterministic notebook whose inputs are point-in-time and checksummed.
+
+\subsection{Objectives}
+\begin{itemize}
+\item Measure how much of the variation in P/B accounting fundamentals explain, and whether a tuned neural network explains more than a linear model, tree ensembles or last year's P/B.
+\item Identify which hyperparameters and inputs drive the network, and how stable it is across seeds.
+\item Test how well the models value companies absent from their training data.
+\item Test whether the gap between actual and implied P/B predicts the next 12 months' return.
+\end{itemize}
+
+\section{Related Work}
+Ohlson~\cite{ohlson1995} wrote firm value as a function of book value and expected abnormal earnings, so P/B rises with expected return on equity relative to the cost of capital; Penman~\cite{penman1996} showed how P/B and P/E jointly reflect profitability and growth. Bhojraj and Lee~\cite{bhojraj2002} replaced peer groups with a ``warranted multiple'' predicted from profitability, growth and risk, and Rhodes-Kropf et al.~\cite{rhodes2005} split market-to-book into a part explained by fundamentals and a residual, which corresponds to our mispricing measure. Gu et al.~\cite{gu2020} found that neural networks and tree ensembles improve on linear models for US return prediction, and Geertsema and Lu~\cite{geertsema2023} found that machine-learned multiples were more accurate than traditional ones and that the residual predicted the next month's US returns. Tree models usually beat deep learning on tabular data~\cite{grinsztajn2022}, so we benchmark the network against XGBoost~\cite{chen2016} and Random Forest~\cite{breiman2001}. Random search~\cite{bergstra2012}, the effect of seeds on measured performance~\cite{bouthillier2021} and seed ensembles~\cite{lakshminarayanan2017} shaped the tuning study.
+
+\section{Data and Method}
+\subsection{Data}
+\textbf{Universe.} The 147 non-financial companies in the NIFTY~200 index in November 2026, from CMIE Prowess. A stock broker and a payments company that Prowess files as non-financial are removed.
+
+\textbf{Accounts and their release dates.} \emph{Abridged Annual Financials}, FY2011--FY2026, were downloaded on a consolidated and a standalone basis; each company-year uses consolidated figures unless the standalone account is more recent (1,029 of 1,100 observations are consolidated). Ratios that need history are computed along each company's sequence of accounts within one basis. To use only information public on each formation date, we also downloaded Prowess \emph{Interim Financials} for annual results, which record the date the board signed each set of results and the figures as first announced. An account enters a 30~June formation date only if it was signed before that date. Where no date is recorded (553 of 3,300 accounts, mostly FY2011--FY2014, before the interim records begin), we use SEBI's filing deadline under Regulation~33 of the listing regulations: 60 days after the year end, extended to 31~July~2020 and 30~June~2021 for the COVID years~\cite{sebi2020,sebi2021}. A fixed 60-day rule would have used 23 FY2020 accounts that were published only after 30~June~2020. Each formation date uses the latest account already public; 1,099 of the 1,100 observations rest on an actual release date.
+
+\textbf{Vintage.} Prowess holds today's version of past accounts, which may include restatements. Comparing profit in the database with profit as first announced, 80.3\% of 2,581 company-years agree within 1\% and 87.7\% within 5\%; the remainder mostly reflects restatements or the difference between total and continuing-operations profit.
+
+\textbf{Prices.} Monthly NSE adjusted closing prices, market capitalisation and the NIFTY~50 for January 2010 to October 2026, all on the last trading day of the month.
+
+\textbf{Target, inputs and sample.} The target is $\log(\text{P/B})$ on 30~June: market capitalisation divided by the net worth in the latest public account. The inputs (Table~\ref{tab:features}) are capped at fixed limits set in advance. A company enters a year only if its market capitalisation is at least Rs.~5,000 crore on the formation date, and P/B must lie between 0.05 and 200. The sample has 1,100 company-years from 141 companies, 111 to 138 a year, over 2017--2025.
+
+\begin{table}[t]
+\caption{Model inputs (data public on the formation date)}
+\label{tab:features}
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{5.4cm}@{}}
+\toprule
+Input & Definition \\
+\midrule
+ROE & Net profit / average net worth \\
+Operating margin & (PBT + interest + depreciation $-$ other income) / sales \\
+Sales growth & 3-year compound growth in sales \\
+Debt/equity & Total borrowings / net worth \\
+Interest cover & $\log(1 + (\text{PBT} + \text{interest})/\text{interest})$, cap 100 \\
+Asset turnover & Sales / total assets \\
+Payout; cash conversion & Dividends / net profit; operating cash flow / net profit \\
+ROE stability; size & 3-year s.d.\ of ROE; $\log$(sales) \\
+Sector & 12 sector indicators \\
+Market inputs & 12-month momentum, 24-month volatility, 36-month beta to the NIFTY~50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models, Tuning and Evaluation}
+All models share one pipeline of median imputation, standardisation and the estimator: Ridge regression~\cite{hoerl1970}; Random Forest with 300 trees; XGBoost; and scikit-learn's MLP~\cite{pedregosa2011} with one or two hidden layers of 4 to 32 neurons. The naive benchmark is last year's log P/B. \textbf{Every model receives the same budget}: 30 settings drawn by seeded random search from its own space in each tuning step.
+
+\textbf{Walk-forward test.} For each test year from 2019 to 2025, each model is tuned and trained on earlier years only. Candidates are scored on the last three training years, each time training only on the years before (expanding window). \textbf{All models and the naive benchmark are scored on the same 858 company-years} that have a P/B in the previous year. We report out-of-sample R\textsuperscript{2} against the training-period mean, RMSE of log P/B, the typical multiplicative error $e^{\text{RMSE}}$ and the mean within-year rank correlation.
+
+\textbf{Uncertainty.} Observations of the same company are correlated over time, and companies in the same year share market conditions. We therefore use a two-way bootstrap~\cite{cameron2011} that resamples companies and years simultaneously (2,000 replications), and report 95\% intervals for differences in R\textsuperscript{2} on the same rows.
+
+\textbf{Value beyond persistence.} Following the forecast-encompassing approach of Fair and Shiller~\cite{fair1990}, we regress actual log P/B on last year's log P/B and a model's prediction, with company-clustered standard errors. We also form an out-of-sample combination: from 2020 on, the weights are estimated on earlier test years only.
+
+\textbf{Unseen companies.} Companies are split into five fixed groups. For each test year and group, every model is tuned and trained only on the other groups' earlier years (inner validation on the last training year), so a company contributes none of its own history to its prediction.
+
+\textbf{Investment test.} Each 30~June, mispricing is actual minus predicted log P/B. We report the rank correlation (IC) between cheapness and the next 12-month price return, a sector-neutral IC, and quintile returns.
+
+\textbf{Determinism.} Seeds are fixed (42 for the main run, 0--9 for the seed study), every model runs on one thread, and input files are verified against SHA-256 checksums before any computation.
+
+\section{Results}
+\subsection{How Well Do Fundamentals Explain P/B?}
+Table~\ref{tab:wf} reports the walk-forward results. Last year's P/B is the most accurate forecast (R\textsuperscript{2} 0.813). Among the fundamentals models, the MLP explains 72.0\%, XGBoost 69.3\%, Random Forest 66.0\% and Ridge 58.9\%. On all 877 test rows the ordering is the same (MLP 0.700, XGBoost 0.681, Ridge 0.562). The MLP's typical error is a factor of 1.74: for a company with an implied P/B of 10, the range is roughly 5.7 to 17.
+
+\begin{table}[t]
+\caption{Walk-forward results on the same 858 company-years, 2019--2025}
+\label{tab:wf}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & R\textsuperscript{2} & RMSE & Error ($\times$) & Rank corr. \\
+\midrule
+Ridge & 0.589 & 0.674 & 1.96 & 0.806 \\
+Random Forest & 0.660 & 0.613 & 1.85 & 0.839 \\
+XGBoost & 0.693 & 0.582 & 1.79 & 0.844 \\
+MLP (seed 42) & 0.720 & 0.556 & 1.74 & 0.858 \\
+MLP, 10-seed ensemble & 0.723 & -- & -- & -- \\
+Last year's P/B & \textbf{0.813} & \textbf{0.455} & \textbf{1.58} & \textbf{0.933} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Two-way bootstrap differences in R\textsuperscript{2} and value beyond persistence}
+\label{tab:boot}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\emph{(a) Differences in R\textsuperscript{2}, same 858 rows}}\\
+Comparison & $\Delta$R\textsuperscript{2} & 95\% interval & $P(\Delta>0)$ \\
+\midrule
+MLP $-$ XGBoost & $+0.027$ & $[-0.039, 0.092]$ & 78\% \\
+Ensemble $-$ XGBoost & $+0.030$ & $[-0.033, 0.092]$ & 82\% \\
+MLP $-$ Ridge & $+0.132$ & $[0.028, 0.283]$ & 99\% \\
+XGBoost $-$ Ridge & $+0.104$ & $[0.014, 0.237]$ & 99\% \\
+MLP $-$ last year's P/B & $-0.093$ & $[-0.242, 0.027]$ & 7\% \\
+XGBoost $-$ last year's P/B & $-0.120$ & $[-0.241, -0.023]$ & 1\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Adding a model to last year's P/B}}\\
+ & Coef.\ ($t$) & \multicolumn{2}{c}{OOS R\textsuperscript{2} 2020--25 (naive 0.800)}\\
+\midrule
+Ridge & 0.38 (8.6) & \multicolumn{2}{c}{0.846} \\
+Random Forest & 0.41 (8.9) & \multicolumn{2}{c}{0.822} \\
+XGBoost & 0.43 (12.4) & \multicolumn{2}{c}{0.844} \\
+MLP & 0.43 (13.3) & \multicolumn{2}{c}{0.852} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bootstrap (Table~\ref{tab:boot}a) shows that the MLP's lead over XGBoost is not reliable: the interval spans zero in both directions. Both models are clearly ahead of Ridge. Neither beats last year's P/B, and for XGBoost the shortfall is significant.
+
+Last year's P/B is not the whole story, however. In the encompassing regressions (Table~\ref{tab:boot}b), each model's prediction carries a coefficient of about 0.4 with a $t$-statistic between 8.6 and 13.3, and the out-of-sample combination raises R\textsuperscript{2} over 2020--2025 from 0.800 for persistence alone to between 0.822 and 0.852. Fundamentals therefore add information that last year's price does not contain, which is the question a valuation model has to answer.
+
+\subsection{Tuning and Seed Sensitivity}
+In a descriptive search of 60 MLP settings on the full sample (Fig.~\ref{fig:tuning}), 46 beat the best Ridge model (validation RMSE 0.758). The best reached 0.594, close to the best XGBoost setting (0.599), and the median setting scored 0.680. The L2 penalty mattered most: the median RMSE was 0.773 with almost no penalty, 0.665 between 1 and 10, and 0.760 above 10. Architecture came next (median 0.635 for two layers of 32 and 16 neurons, 0.677--0.704 for the rest), then activation (ReLU 0.669, tanh 0.704) and the optimiser (Adam 0.676, L-BFGS 0.703).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig4_tuning_study.png}
+\caption{Validation RMSE of 60 MLP settings by L2 penalty and optimiser (left), architecture (centre) and activation (right); the dashed line marks the best Ridge model.}
+\label{fig:tuning}
+\end{figure*}
+
+With hyperparameters fixed, ten seeds gave the MLP an R\textsuperscript{2} between 0.695 and 0.722 (mean 0.706, s.d.\ 0.009), against 0.683--0.696 for XGBoost and 0.658--0.665 for Random Forest (Table~\ref{tab:robust}a). The seed-42 result is near the top of the range, partly because the hyperparameters were selected under that seed; the seed mean is the fairer single figure, and averaging the ten networks gives 0.723 at almost no cost.
+
+\subsection{Which Inputs Matter Out of Sample?}
+With fundamentals alone, the MLP and XGBoost explain 65.6\% and 65.1\%, and Ridge 55.0\%; market inputs alone explain at most 9.6\% (Table~\ref{tab:robust}b). All rows use the same 30-setting budget. Permutation importance~\cite{fisher2019} measured on the held-out test years ranks asset turnover first for both the MLP and XGBoost, followed by size, ROE and debt-to-equity, then the consumer-discretionary (premium) and oil-and-gas (discount) indicators and momentum. Thirty-six-month beta, which appeared important in an in-sample measure, does not reach the top ten out of sample. Asset turnover and debt-to-equity share net worth with the target, so part of their weight may be mechanical.
+
+\begin{table}[t]
+\caption{Robustness: seeds, inputs and unseen companies (R\textsuperscript{2})}
+\label{tab:robust}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\emph{(a) Ten seeds, fixed hyperparameters (same 858 rows)}}\\
+ & Mean & Min & Max \\
+\midrule
+Random Forest & 0.663 & 0.658 & 0.665 \\
+XGBoost & 0.690 & 0.683 & 0.696 \\
+MLP & 0.706 & 0.695 & 0.722 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Inputs (walk-forward, equal budgets)}}\\
+ & Ridge & XGBoost & MLP \\
+\midrule
+Fundamentals only & 0.550 & 0.651 & 0.656 \\
+Market only & 0.096 & 0.094 & 0.064 \\
+Both & 0.589 & 0.693 & 0.720 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(c) Unseen companies, nested tuning (877 rows)}}\\
+ & R\textsuperscript{2} & RMSE & Error ($\times$) \\
+\midrule
+Ridge & 0.451 & 0.788 & 2.20 \\
+Random Forest & 0.487 & 0.762 & 2.14 \\
+XGBoost & \textbf{0.512} & \textbf{0.743} & \textbf{2.10} \\
+MLP & 0.419 & 0.811 & 2.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Companies the Model Has Not Seen}
+When a company's own history is excluded and tuning is nested inside the company folds (Table~\ref{tab:robust}c), accuracy falls sharply: R\textsuperscript{2} ranges from 0.419 for the MLP to 0.512 for XGBoost, and typical errors are a factor of 2.1 to 2.25. XGBoost leads the MLP by 0.093 (95\% interval $-0.014$ to $0.230$). The walk-forward advantage of the network therefore comes largely from recognising companies it has seen before. For a company outside the sample, such as an unlisted business, these figures are the relevant ones, and they come from large listed companies only.
+
+\subsection{Does Mispricing Predict Returns?}
+It does not in this sample (Table~\ref{tab:bt}). The MLP's mean IC was $-0.035$ ($t=-0.48$), positive in three of seven years; its cheapest quintile returned 36.6\% a year on average and its most expensive 39.4\%, against 32.8\% for all sample stocks. XGBoost ($-0.032$) and Ridge ($+0.034$) were also indistinguishable from zero, and measuring cheapness and returns relative to the sector average changes nothing. Seven yearly observations give little power, so the test rules out a strong effect but not a small one; it also ignores dividends, trading costs and exposures to size and beta.
+
+\begin{table}[t]
+\caption{Investment test, means over 2019--2025: IC, sector-neutral IC, and next 12-month returns of the cheapest and dearest quintiles and of all stocks}
+\label{tab:bt}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & IC ($t$) & Sector IC & Cheap & Dear & All \\
+\midrule
+Ridge & $+0.034$ (0.44) & $+0.033$ & 44.6\% & 35.2\% & 32.8\% \\
+XGBoost & $-0.032$ ($-0.43$) & $-0.011$ & 38.9\% & 30.0\% & 32.8\% \\
+MLP & $-0.035$ ($-0.48$) & $-0.026$ & 36.6\% & 39.4\% & 32.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig7_partial_dependence.png}
+\caption{Partial dependence of implied P/B on four inputs for models fitted on all years, other inputs held at observed values. Implied P/B is the exponential of the average predicted log P/B (a geometric mean).}
+\label{fig:pdp}
+\end{figure*}
+
+\section{Discussion}
+Accounting fundamentals and sector explain roughly two-thirds to seven-tenths of the cross-section of P/B among Indian large caps. Valuations are persistent, so last year's P/B is the better single forecast, but the models add information to it, and that added information is what a fundamentals-based multiple is for. With equal tuning budgets, the neural network and XGBoost are level on companies the models know, and both improve on a linear model by 10 to 13 points of R\textsuperscript{2}. Partial dependence plots (Fig.~\ref{fig:pdp}) show all three models raising implied P/B with ROE and growth; XGBoost's response to ROE steepens above about 20\%, and it largely removes the rising debt-to-equity slope that the linear model and the network keep.
+
+We do not identify a best model in general. Rankings change with the task: for companies outside the training data, XGBoost was more accurate than the network, and accuracy for any model fell to a typical error of about a factor of two. That is too wide for a point valuation, so a market-implied P/B for an unlisted company is a starting range to be narrowed with other evidence, and our evidence says nothing about small private firms, which also need size and liquidity discounts. The residual was persistent and did not predict returns, which suggests it captures lasting qualities that annual accounts miss, such as brand, governance and expected growth~\cite{asness2019}, rather than short-lived mispricing; this contrasts with the one-month US result of~\cite{geertsema2023}.
+
+\textbf{Limitations.} The universe is the current NIFTY~200, so survivorship bias remains despite the size rule; the high equal-weighted return of the sample (32.8\% a year against 12.4\% for the NIFTY~50) partly reflects it. Prowess holds current vintages of past accounts; release dates are point-in-time, but about 12\% of profits differ by more than 5\% from the figures first announced. Returns exclude dividends. The models contain no year effects, although the MLP's RMSE varies from 0.46 to 0.71 across test years. Missing ratios are median-filled without an indicator. Each test year has 112 to 138 companies and the investment test only seven years.
+
+\section{Reproducibility}
+Code, run instructions, outputs and this paper are at \url{https://github.com/SanketGore/AMLBT_Project_v2}, which opens without signing in. The Prowess extracts are licensed to GIM and are not redistributed. The repository gives licensed users the exact ProwessIQ commands that produced the ten input files and their SHA-256 checksums, and gives everyone a synthetic sample in the identical file layout: setting one option runs the full notebook on it in about five minutes. The reported run used Python~3.13.18, NumPy~2.5.2, pandas~3.0.5, scikit-learn~1.9.0 and XGBoost~3.4.1 (pinned in \texttt{requirements.txt}), took 35 minutes on one CPU thread, and produced the results fingerprint (SHA-256)\\{\footnotesize\texttt{1546038d5240203e92cccefe0c48bacd}\allowbreak\texttt{a27b9979b10a1a916aee4cf3832c23b3}}. A second run printed \texttt{IDENTICAL to previous run}.
+
+\subsection{AI Use Declaration}
+Claude (Anthropic) was used to help design the study, extract data from CMIE Prowess, write the notebook code, interpret results and draft the text. The authors chose the problem and scope, ran the pipeline, reviewed every output and checked every figure and table against the notebook.
+
+\section{Conclusion}
+\emph{How much do fundamentals explain?} About 70\% of the out-of-sample variation in P/B for the MLP and XGBoost and 59\% for Ridge, less than last year's P/B (81\%), but they add significant information to it (combined R\textsuperscript{2} up to 85\%). \emph{What drives the network?} The L2 penalty, then architecture and activation; results vary by about 3 points across seeds, so seed averaging should be standard. \emph{Can the model value unseen companies?} Only roughly: R\textsuperscript{2} of 0.42--0.51 and errors of about a factor of two, with XGBoost best. \emph{Does mispricing predict returns?} We find no evidence over 2019--2025. A market-implied multiple is useful for explaining and comparing valuations, not as a trading signal. Further work could use historical index constituents, as-first-reported accounts, dividends in returns and year effects.
+
+\begin{thebibliography}{00}
+\bibitem{ohlson1995} J.~A. Ohlson, ``Earnings, book values, and dividends in equity valuation,'' \textit{Contemp. Account. Res.}, vol.~11, no.~2, pp.~661--687, 1995.
+\bibitem{penman1996} S.~H. Penman, ``The articulation of price-earnings ratios and market-to-book ratios and the evaluation of growth,'' \textit{J. Account. Res.}, vol.~34, no.~2, pp.~235--259, 1996.
+\bibitem{bhojraj2002} S.~Bhojraj and C.~M.~C. Lee, ``Who is my peer? A valuation-based approach to the selection of comparable firms,'' \textit{J. Account. Res.}, vol.~40, no.~2, pp.~407--439, 2002.
+\bibitem{rhodes2005} M.~Rhodes-Kropf, D.~T. Robinson, and S.~Viswanathan, ``Valuation waves and merger activity: The empirical evidence,'' \textit{J. Financ. Econ.}, vol.~77, no.~3, pp.~561--603, 2005.
+\bibitem{gu2020} S.~Gu, B.~Kelly, and D.~Xiu, ``Empirical asset pricing via machine learning,'' \textit{Rev. Financ. Stud.}, vol.~33, no.~5, pp.~2223--2273, 2020.
+\bibitem{geertsema2023} P.~Geertsema and H.~Lu, ``Relative valuation with machine learning,'' \textit{J. Account. Res.}, vol.~61, no.~1, pp.~329--376, 2023.
+\bibitem{grinsztajn2022} L.~Grinsztajn, E.~Oyallon, and G.~Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?'' in \textit{Proc. NeurIPS Datasets and Benchmarks Track}, 2022.
+\bibitem{chen2016} T.~Chen and C.~Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proc. 22nd ACM SIGKDD}, 2016, pp.~785--794.
+\bibitem{breiman2001} L.~Breiman, ``Random forests,'' \textit{Mach. Learn.}, vol.~45, no.~1, pp.~5--32, 2001.
+\bibitem{bergstra2012} J.~Bergstra and Y.~Bengio, ``Random search for hyper-parameter optimization,'' \textit{J. Mach. Learn. Res.}, vol.~13, pp.~281--305, 2012.
+\bibitem{bouthillier2021} X.~Bouthillier et al., ``Accounting for variance in machine learning benchmarks,'' in \textit{Proc. MLSys}, 2021.
+\bibitem{lakshminarayanan2017} B.~Lakshminarayanan, A.~Pritzel, and C.~Blundell, ``Simple and scalable predictive uncertainty estimation using deep ensembles,'' in \textit{Proc. NeurIPS}, 2017.
+\bibitem{hoerl1970} A.~E. Hoerl and R.~W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \textit{Technometrics}, vol.~12, no.~1, pp.~55--67, 1970.
+\bibitem{pedregosa2011} F.~Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{J. Mach. Learn. Res.}, vol.~12, pp.~2825--2830, 2011.
+\bibitem{cameron2011} A.~C. Cameron, J.~B. Gelbach, and D.~L. Miller, ``Robust inference with multiway clustering,'' \textit{J. Bus. Econ. Statist.}, vol.~29, no.~2, pp.~238--249, 2011.
+\bibitem{fair1990} R.~C. Fair and R.~J. Shiller, ``Comparing information in forecasts from econometric models,'' \textit{Amer. Econ. Rev.}, vol.~80, no.~3, pp.~375--389, 1990.
+\bibitem{fisher2019} A.~Fisher, C.~Rudin, and F.~Dominici, ``All models are wrong, but many are useful: Learning a variable's importance by studying an entire class of prediction models simultaneously,'' \textit{J. Mach. Learn. Res.}, vol.~20, no.~177, pp.~1--81, 2019.
+\bibitem{asness2019} C.~S. Asness, A.~Frazzini, and L.~H. Pedersen, ``Quality minus junk,'' \textit{Rev. Account. Stud.}, vol.~24, no.~1, pp.~34--112, 2019.
+\bibitem{sebi2020} Securities and Exchange Board of India, ``Further extension of time for submission of financial results for the quarter/half year/financial year ending 31st March 2020 due to the continuing impact of the CoVID-19 pandemic,'' Circular SEBI/HO/CFD/CMD1/CIR/P/2020/106, Jun.~24, 2020.
+\bibitem{sebi2021} Securities and Exchange Board of India, Circular extending the timelines for filings under the SEBI (LODR) Regulations, 2015 for the year ending 31 March 2021, Apr.~29, 2021.
+\end{thebibliography}
+
+\end{document}
