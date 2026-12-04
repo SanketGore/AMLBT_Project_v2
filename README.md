@@ -4,7 +4,7 @@ Advanced Machine Learning (AMLBT) term project, Goa Institute of Management, Big
 Sanket Gore, Milind Gauns and Shakthi Keshavan.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SanketGore/AMLBT_Project_v2/blob/main/Fair_Value_NN_Prowess_v2.ipynb)
-&nbsp; Paper: [`paper/main.pdf`](paper/main.pdf) &nbsp;|&nbsp; Notebook with all outputs: [`Fair_Value_NN_Prowess_v2.ipynb`](Fair_Value_NN_Prowess_v2.ipynb)
+&nbsp; Paper: [`paper/58C-Final.pdf`](paper/58C-Final.pdf) &nbsp;|&nbsp; Notebook with all outputs: [`Fair_Value_NN_Prowess_v2.ipynb`](Fair_Value_NN_Prowess_v2.ipynb)
 
 We predict each company's price-to-book ratio (P/B) on 30 June from the accounts it had **published by that date** and from recent price behaviour. The study compares a tuned neural network (MLP) with Ridge regression, Random Forest, XGBoost and a naive benchmark (last year's own P/B). It then asks whether the gap between actual and implied P/B predicts the next year's return. The sample is 1,100 company-years from 141 non-financial NIFTY 200 companies, with formation dates every 30 June from 2017 to 2025, all from CMIE Prowess. The predictions are *market-implied* multiples: what the market paid on average for a given set of fundamentals, not estimates of intrinsic value.
 
@@ -72,7 +72,7 @@ AMLBT_Project_v2/
 ├── tools/make_synthetic_sample.py   regenerates the synthetic sample (fixed seed)
 ├── outputs/                         tables (CSV), figures (PNG), summary.json, fingerprint, environment
 ├── outputs_synthetic/               the same for the synthetic run
-└── paper/                           IEEE paper: main.tex, main.pdf, figures, IEEEtran.cls
+└── paper/                           IEEE paper: 58C-Final.tex, 58C-Final.pdf, figures, IEEEtran.cls
 ```
 
 ## Running the notebook
